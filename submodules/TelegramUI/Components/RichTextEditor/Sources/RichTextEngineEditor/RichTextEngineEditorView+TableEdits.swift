@@ -37,6 +37,8 @@ extension RichTextEngineEditorView {
     ///
     /// Cell contents survive BY CONSTRUCTION — Core's primitives return a `TableBlock` that still
     /// carries them, so this renders the updated model rather than re-assembling any text.
+    // Xcode 26.6 crashes in SIL CopyPropagation for this structural edit.
+    @_optimize(none)
     internal func replaceTable(with updated: TableBlock, parkingAt cell: (row: Int, column: Int)?) {
         guard let (_, roles) = structurallyChromedTable() else { return }
         let ancestry = currentRoles[roles.lowerBound].ancestry
